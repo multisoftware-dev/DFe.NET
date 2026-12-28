@@ -189,11 +189,11 @@ namespace NFe.Utils.Validacao
             var arquivoSchema = Path.Combine(pathSchema, ObterArquivoSchema(servicoNFe, versaoServico, stringXml, validarLote));
 
             // Define o tipo de validação
-            var cfg = new XmlReaderSettings { ValidationType = ValidationType.Schema };
+            var cfg = new XmlReaderSettings { ValidationType = ValidationType.Schema, DtdProcessing = DtdProcessing.Prohibit, XmlResolver = null };
 
             // Carrega o arquivo de esquema
             var schemas = new XmlSchemaSet();
-            schemas.XmlResolver = new XmlUrlResolver();
+            schemas.XmlResolver = new DFe.Utils.ResolvedorDeSchemaLocal(pathSchema);
 
             cfg.Schemas = schemas;
             // Quando carregar o eschema, especificar o namespace que ele valida
